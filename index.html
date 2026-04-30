@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="builder-panel" aria-label="Resume details">
+            <div class="panel-header">
+                <p class="eyebrow">AI Resume Builder</p>
+                <h1>Build a sharper resume from real career details.</h1>
+                <p class="intro">Add your background, achievements, education, internships, certificates, and target role. The generator will organize it into a professional resume.</p>
+            </div>
+
+            <form id="resumeForm" class="resume-form">
+                <div class="form-grid">
+                    <label>Full Name<input type="text" id="name" placeholder="e.g. Anbu Raj" required></label>
+                    <label>Target Role<input type="text" id="role" placeholder="e.g. Frontend Developer" required></label>
+                    <label>Email<input type="email" id="email" placeholder="you@example.com"></label>
+                    <label>Phone<input type="tel" id="phone" placeholder="+91 98765 43210"></label>
+                    <label>Location<input type="text" id="location" placeholder="City, Country"></label>
+                    <label>Portfolio / LinkedIn / GitHub<input type="url" id="links" placeholder="https://..."></label>
+                </div>
+
+                <label>Professional Summary<textarea id="summary" placeholder="Briefly describe your strengths, career goal, domain interest, and work style."></textarea></label>
+                <label>Skills<textarea id="skills" placeholder="Technical skills, tools, languages, soft skills."></textarea></label>
+                <label>Work Experience<textarea id="experience" placeholder="Company, role, dates, responsibilities, achievements, numbers/impact if available."></textarea></label>
+                <label>Internships<textarea id="internships" placeholder="Company, role, duration, projects handled, learning, measurable outcomes."></textarea></label>
+                <label>Projects<textarea id="projects" placeholder="Project name, tech used, problem solved, your contribution, result."></textarea></label>
+                <label>Education<textarea id="education" placeholder="Degree, college/school, year, CGPA/percentage, relevant coursework."></textarea></label>
+                <label>Certifications<textarea id="certifications" placeholder="Certificate name, provider, year, skills learned."></textarea></label>
+                <label>Achievements / Awards<textarea id="achievements" placeholder="Competitions, leadership, publications, awards, volunteering, hackathons."></textarea></label>
+
+                <div class="form-grid">
+                    <label>
+                        Resume Tone
+                        <select id="tone">
+                            <option value="professional and concise">Professional</option>
+                            <option value="modern and confident">Modern</option>
+                            <option value="entry-level and growth-focused">Fresher / Entry Level</option>
+                            <option value="senior and impact-focused">Senior / Impact Focused</option>
+                        </select>
+                    </label>
+                    <label>Groq API Key<input type="password" id="apiKey" placeholder="Paste your Groq API key"></label>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="primary-button">Generate Resume</button>
+                    <button type="button" id="downloadBtn" class="ghost-button">Download PDF</button>
+                    <button type="button" id="copyBtn" class="ghost-button">Copy Resume</button>
+                    <button type="button" id="clearBtn" class="ghost-button">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="preview-panel" aria-label="Generated resume preview">
+            <div class="score-card">
+                <span>Profile Strength</span>
+                <strong id="score">0%</strong>
+                <div class="meter"><span id="meterBar"></span></div>
+            </div>
+            <div id="tips" class="tips">Add your details to see suggestions before generating.</div>
+            <article id="output" class="resume-output">
+                <h2>Your resume will appear here</h2>
+                <p>Fill the form and generate a tailored resume with clear sections, bullet points, and stronger wording.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
